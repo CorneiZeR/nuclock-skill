@@ -6835,7 +6835,8 @@
         "description": "The feed is not negotiable: it is the record of what you were told",
         "enum": [
           "push",
-          "mail"
+          "mail",
+          "telegram"
         ],
         "title": "Channel",
         "type": "string"
