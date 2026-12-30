@@ -2098,6 +2098,22 @@
             "default": null,
             "description": "Earning lines this transfer settles. EMPTY or absent makes it an advance, which needs `amount` instead",
             "title": "Line Ids"
+          },
+          "task_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only for an ADVANCE: the uninvoiced tasks it is for, from `list_uninvoiced_work`, in the order `amount` covers them. They are then not offered as unpaid again",
+            "title": "Task Ids"
           }
         },
         "title": "PayoutSettles",
@@ -5622,6 +5638,21 @@
     "additionalProperties": false,
     "properties": {},
     "title": "list_tracker_importsArguments",
+    "type": "object"
+  },
+  "list_uninvoiced_work": {
+    "additionalProperties": false,
+    "properties": {
+      "user_id": {
+        "description": "User id, from `list_users`",
+        "title": "User Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "user_id"
+    ],
+    "title": "list_uninvoiced_workArguments",
     "type": "object"
   },
   "list_unsettled_lines": {
