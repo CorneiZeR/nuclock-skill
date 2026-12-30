@@ -124,6 +124,61 @@
     "title": "accept_client_requestArguments",
     "type": "object"
   },
+  "act_on_notifications": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "description": "What to do to every entry named",
+        "enum": [
+          "read",
+          "unread",
+          "archive",
+          "unarchive",
+          "delete"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "everything": {
+        "anyOf": [
+          {
+            "enum": [
+              "active",
+              "archived"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Every entry in that list instead of ids — one of the two, never both",
+        "title": "Everything"
+      },
+      "ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Entry ids, from `list_notifications`, at most 500; or leave out and say `everything`",
+        "title": "Ids"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "title": "act_on_notificationsArguments",
+    "type": "object"
+  },
   "add_expense_charge": {
     "additionalProperties": false,
     "properties": {
@@ -2219,6 +2274,19 @@
         "additionalProperties": false,
         "description": "Whose method it is, what it is called, and whether it is the default.",
         "properties": {
+          "counts_as_income": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Whether what arrives here goes into the income book; omit: a bank account does, others do not",
+            "title": "Counts As Income"
+          },
           "is_default": {
             "default": false,
             "description": "Make it the default at once",
@@ -2552,6 +2620,13 @@
         "additionalProperties": false,
         "description": "What the project is called, what it is, and what leads its task keys.",
         "properties": {
+          "demo_title": {
+            "default": "",
+            "description": "What the project is called in demo mode, on a screen being shown; empty and its key prefix stands in",
+            "maxLength": 255,
+            "title": "Demo Title",
+            "type": "string"
+          },
           "description": {
             "default": "",
             "description": "What the project is",
@@ -3551,6 +3626,53 @@
       "account"
     ],
     "title": "get_expense_depositArguments",
+    "type": "object"
+  },
+  "get_income_book": {
+    "additionalProperties": false,
+    "properties": {
+      "company_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "A company from `list_companies`: its paid invoices. Administrators only",
+        "title": "Company Id"
+      },
+      "date_from": {
+        "description": "First day, YYYY-MM-DD (inclusive)",
+        "title": "Date From",
+        "type": "string"
+      },
+      "date_to": {
+        "description": "Last day, YYYY-MM-DD (inclusive)",
+        "title": "Date To",
+        "type": "string"
+      },
+      "user_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "A person: their payouts. Omit both for your own; somebody else’s is administrators only",
+        "title": "User Id"
+      }
+    },
+    "required": [
+      "date_from",
+      "date_to"
+    ],
+    "title": "get_income_bookArguments",
     "type": "object"
   },
   "get_integration": {
@@ -5604,6 +5726,19 @@
     "title": "list_usersArguments",
     "type": "object"
   },
+  "list_worth_fixing": {
+    "additionalProperties": false,
+    "properties": {
+      "reviewed": {
+        "default": false,
+        "description": "The records marked as looked at instead of the waiting ones",
+        "title": "Reviewed",
+        "type": "boolean"
+      }
+    },
+    "title": "list_worth_fixingArguments",
+    "type": "object"
+  },
   "log_time": {
     "additionalProperties": false,
     "properties": {
@@ -6598,6 +6733,39 @@
     "title": "report_boundsArguments",
     "type": "object"
   },
+  "review_worth_fixing": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "description": "The `key` of the list the record is in",
+        "enum": [
+          "no_time",
+          "guessed_end",
+          "not_invoiced",
+          "not_sent"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "record_id": {
+        "description": "The `record_id` of the item",
+        "title": "Record Id",
+        "type": "string"
+      },
+      "reviewed": {
+        "default": true,
+        "description": "False puts it back in the list",
+        "title": "Reviewed",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "kind",
+      "record_id"
+    ],
+    "title": "review_worth_fixingArguments",
+    "type": "object"
+  },
   "run_tracker_import": {
     "additionalProperties": false,
     "properties": {
@@ -6667,7 +6835,8 @@
         "description": "The feed is not negotiable: it is the record of what you were told",
         "enum": [
           "push",
-          "mail"
+          "mail",
+          "telegram"
         ],
         "title": "Channel",
         "type": "string"
@@ -9446,6 +9615,19 @@
   "update_payout_method": {
     "additionalProperties": false,
     "properties": {
+      "counts_as_income": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Whether what arrives here goes into the income book",
+        "title": "Counts As Income"
+      },
       "label": {
         "anyOf": [
           {
@@ -9769,6 +9951,20 @@
         "additionalProperties": false,
         "description": "What the project is called, what it is, and what leads its FUTURE task keys. Omitted fields stay.",
         "properties": {
+          "demo_title": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the project is called in demo mode; empty and its key prefix stands in",
+            "title": "Demo Title"
+          },
           "description": {
             "anyOf": [
               {
